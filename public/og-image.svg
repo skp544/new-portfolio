@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0a0a0f"/>
+      <stop offset="1" stop-color="#11121a"/>
+    </linearGradient>
+    <linearGradient id="text" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="0.5" stop-color="#d946ef"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="100" cy="100" r="180" fill="#8b5cf6" opacity="0.15"/>
+  <circle cx="1100" cy="530" r="220" fill="#22d3ee" opacity="0.12"/>
+  <text x="80" y="300" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="72" fill="#f4f4f5">Shubham Kumar Prajapati</text>
+  <text x="80" y="380" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="44" fill="url(#text)">Full Stack Developer · Technical Team Lead</text>
+  <text x="80" y="470" font-family="Inter, sans-serif" font-weight="400" font-size="28" fill="#a1a1aa">Building scalable, AI-powered, real-time systems for enterprise.</text>
+</svg>
