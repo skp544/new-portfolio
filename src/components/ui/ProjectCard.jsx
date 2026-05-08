@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, ArrowUpRight } from 'lucide-react';
 import { SkillBadge } from './SkillBadge';
@@ -16,7 +17,7 @@ export function ProjectCard({ project, index = 0 }) {
       <div className="relative h-48 overflow-hidden border-b border-border-subtle sm:h-56">
         <div className={`absolute inset-0 bg-gradient-to-br ${project.accent} opacity-30`} />
         <div className="absolute inset-0 grid-bg opacity-40 mask-radial" />
-        <ProjectArt accent={project.accent} />
+        <ProjectArt />
 
         <div className="absolute left-5 top-5 inline-flex items-center rounded-full border border-white/15 bg-black/30 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-white/80 backdrop-blur-md">
           {project.category}
@@ -61,6 +62,11 @@ export function ProjectCard({ project, index = 0 }) {
               <ExternalLink size={14} /> Live
             </a>
           ) : null}
+          {!project.links.demo && !project.links.github ? (
+            <span className="inline-flex items-center rounded-full border border-border-subtle bg-white/[0.03] px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-text-muted">
+              Enterprise · NDA
+            </span>
+          ) : null}
         </div>
       </div>
     </motion.article>
@@ -68,7 +74,8 @@ export function ProjectCard({ project, index = 0 }) {
 }
 
 /* Abstract architecture-inspired SVG art per card */
-function ProjectArt({ accent }) {
+function ProjectArt() {
+  const uid = useId();
   return (
     <svg
       className="absolute inset-0 h-full w-full opacity-70"
@@ -78,14 +85,14 @@ function ProjectArt({ accent }) {
       aria-hidden
     >
       <defs>
-        <linearGradient id={`stroke-${accent.replace(/\s+/g, '')}`} x1="0" y1="0" x2="400" y2="200">
+        <linearGradient id={`stroke-${uid}`} x1="0" y1="0" x2="400" y2="200">
           <stop offset="0" stopColor="#fff" stopOpacity="0.6" />
           <stop offset="1" stopColor="#fff" stopOpacity="0.05" />
         </linearGradient>
       </defs>
 
       {/* nodes */}
-      <g stroke={`url(#stroke-${accent.replace(/\s+/g, '')})`} strokeWidth="1.2" fill="none">
+      <g stroke={`url(#stroke-${uid})`} strokeWidth="1.2" fill="none">
         <circle cx="80" cy="60" r="16" />
         <circle cx="200" cy="100" r="22" />
         <circle cx="320" cy="50" r="14" />

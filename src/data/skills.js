@@ -4,9 +4,9 @@ import {
   Database,
   Cloud,
   Brain,
-  Boxes,
   Wrench,
   Languages,
+  Cpu,
 } from 'lucide-react';
 
 export const skillCategories = [
@@ -29,7 +29,7 @@ export const skillCategories = [
     title: 'Languages',
     icon: Languages,
     accent: 'from-cyan-400 to-emerald-400',
-    skills: ['JavaScript', 'TypeScript', 'Python'],
+    skills: ['JavaScript', 'TypeScript', 'Python', 'HTML5', 'CSS3'],
   },
   {
     id: 'database',
@@ -43,27 +43,27 @@ export const skillCategories = [
     title: 'Cloud & DevOps',
     icon: Cloud,
     accent: 'from-cyan-400 to-violet-500',
-    skills: ['AWS EC2', 'Deployment', 'Performance Optimization', 'API Integration'],
+    skills: ['AWS EC2', 'Server Deployment', 'API Integration', 'Performance Optimization'],
   },
   {
     id: 'ai',
     title: 'AI / LLM',
     icon: Brain,
     accent: 'from-violet-500 to-cyan-400',
-    skills: ['OpenAI API', 'Ollama', 'AI Automation'],
-  },
-  {
-    id: 'blockchain',
-    title: 'Blockchain',
-    icon: Boxes,
-    accent: 'from-fuchsia-500 to-violet-500',
-    skills: ['Solidity', 'Hedera Hashgraph', 'ERC-20', 'NFTs', 'Smart Contracts'],
+    skills: ['OpenAI API', 'Ollama (Local LLMs)', 'AI Automation', 'ML Integration'],
   },
   {
     id: 'tools',
-    title: 'Tools',
+    title: 'Tools & Platforms',
     icon: Wrench,
     accent: 'from-emerald-400 to-violet-500',
-    skills: ['Git', 'GitHub', 'Postman', 'MySQL Workbench', 'MongoDB Compass'],
+    skills: ['Git', 'GitHub', 'Postman', 'MySQL Workbench', 'PgAdmin', 'MongoDB Compass'],
+  },
+  {
+    id: 'distributed',
+    title: 'Distributed Systems',
+    icon: Cpu,
+    accent: 'from-fuchsia-500 to-violet-500',
+    skills: ['Hedera Hashgraph', 'Smart Contracts', 'Solidity', 'ERC-20', 'Web3'],
   },
 ];

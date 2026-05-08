@@ -1,10 +1,18 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Github, Linkedin, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
-import emailjs from '@emailjs/browser';
-import { personal } from '../../data/personal';
-import { SectionHeading } from '../ui/SectionHeading';
-import { GradientButton } from '../ui/GradientButton';
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Mail,
+  Github,
+  Linkedin,
+  Send,
+  Loader2,
+  CheckCircle2,
+  AlertCircle,
+} from "lucide-react";
+import emailjs from "@emailjs/browser";
+import { personal } from "../../data/personal";
+import { SectionHeading } from "../ui/SectionHeading";
+import { GradientButton } from "../ui/GradientButton";
 
 const EMAILJS = {
   serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
@@ -13,10 +21,16 @@ const EMAILJS = {
 };
 
 export function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
 
   const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  useEffect(() => {
+    if (status !== "success" && status !== "error") return undefined;
+    const t = setTimeout(() => setStatus("idle"), 4000);
+    return () => clearTimeout(t);
+  }, [status]);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -25,13 +39,15 @@ export function Contact() {
     // Fallback: if EmailJS isn't configured, open mailto:
     if (!EMAILJS.serviceId || !EMAILJS.templateId || !EMAILJS.publicKey) {
       const subject = encodeURIComponent(`Portfolio inquiry from ${form.name}`);
-      const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
+      const body = encodeURIComponent(
+        `${form.message}\n\n— ${form.name} (${form.email})`,
+      );
       window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`;
-      setStatus('success');
+      setStatus("success");
       return;
     }
 
-    setStatus('sending');
+    setStatus("sending");
     try {
       await emailjs.send(
         EMAILJS.serviceId,
@@ -42,13 +58,13 @@ export function Contact() {
           message: form.message,
           to_email: personal.email,
         },
-        { publicKey: EMAILJS.publicKey }
+        { publicKey: EMAILJS.publicKey },
       );
-      setStatus('success');
-      setForm({ name: '', email: '', message: '' });
+      setStatus("success");
+      setForm({ name: "", email: "", message: "" });
     } catch (err) {
       console.error(err);
-      setStatus('error');
+      setStatus("error");
     }
   };
 
@@ -73,8 +89,9 @@ export function Contact() {
                   Reach out directly
                 </h3>
                 <p className="text-sm leading-relaxed text-text-muted">
-                  The fastest way is email. I respond to all inbound from recruiters,
-                  founders, and engineering leaders within a couple of business days.
+                  The fastest way is email. I respond to all inbound from
+                  recruiters, founders, and engineering leaders within a couple
+                  of business days.
                 </p>
 
                 <ContactRow
@@ -92,19 +109,24 @@ export function Contact() {
                 <ContactRow
                   Icon={Github}
                   label="GitHub"
-                  value="@shubhamkumarprajapati"
+                  value="@skp544"
                   href={personal.socials.github}
                 />
               </div>
 
               {/* Right: form */}
               <form onSubmit={onSubmit} className="flex flex-col gap-4">
-                <Field label="Name" type="text" value={form.name} onChange={update('name')} />
+                <Field
+                  label="Name"
+                  type="text"
+                  value={form.name}
+                  onChange={update("name")}
+                />
                 <Field
                   label="Email"
                   type="email"
                   value={form.email}
-                  onChange={update('email')}
+                  onChange={update("email")}
                 />
                 <div className="flex flex-col gap-1.5">
                   <label className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
@@ -114,7 +136,7 @@ export function Contact() {
                     required
                     rows={5}
                     value={form.message}
-                    onChange={update('message')}
+                    onChange={update("message")}
                     placeholder="Tell me about your team, the role, and what you're building."
                     className="rounded-xl border border-border-subtle bg-white/[0.03] px-4 py-3 text-sm text-text-primary outline-none transition-all placeholder:text-text-dim focus:border-accent-violet/60 focus:bg-white/[0.05]"
                   />
@@ -126,10 +148,10 @@ export function Contact() {
                     as="button"
                     type="submit"
                     variant="primary"
-                    icon={status === 'sending' ? Loader2 : Send}
-                    disabled={status === 'sending'}
+                    icon={status === "sending" ? Loader2 : Send}
+                    disabled={status === "sending"}
                   >
-                    {status === 'sending' ? 'Sending…' : 'Send Message'}
+                    {status === "sending" ? "Sending…" : "Send Message"}
                   </GradientButton>
                 </div>
               </form>
@@ -151,12 +173,17 @@ export function Contact() {
 }
 
 function Field({ label, type, value, onChange }) {
+  const id = `contact-${label.toLowerCase()}`;
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
+      <label
+        htmlFor={id}
+        className="font-mono text-[10px] uppercase tracking-widest text-text-muted"
+      >
         {label}
       </label>
       <input
+        id={id}
         required
         type={type}
         value={value}
@@ -172,7 +199,7 @@ function ContactRow({ Icon, label, value, href }) {
   return (
     <a
       href={href}
-      target={href?.startsWith('http') ? '_blank' : undefined}
+      target={href?.startsWith("http") ? "_blank" : undefined}
       rel="noreferrer"
       className="group flex items-center gap-4 rounded-xl border border-border-subtle bg-white/[0.03] p-4 transition-all hover:border-accent-violet/40 hover:bg-white/[0.06]"
       data-cursor="hover"
@@ -184,20 +211,22 @@ function ContactRow({ Icon, label, value, href }) {
         <span className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
           {label}
         </span>
-        <span className="text-sm text-text-primary group-hover:text-gradient">{value}</span>
+        <span className="text-sm text-text-primary group-hover:text-gradient">
+          {value}
+        </span>
       </div>
     </a>
   );
 }
 
 function StatusLine({ status }) {
-  if (status === 'success')
+  if (status === "success")
     return (
       <span className="inline-flex items-center gap-1.5 text-xs text-accent-emerald">
         <CheckCircle2 size={14} /> Message sent
       </span>
     );
-  if (status === 'error')
+  if (status === "error")
     return (
       <span className="inline-flex items-center gap-1.5 text-xs text-red-400">
         <AlertCircle size={14} /> Couldn't send — try email directly

@@ -37,7 +37,7 @@ export function About() {
                 <img
                   src="/skp.jpeg"
                   alt={personal.name}
-                  className="h-full w-full object-cover object-top"
+                  className="h-full w-full object-cover object-center"
                 />
               </div>
               <div className="absolute -bottom-2 -right-2 rounded-full border border-border-strong bg-bg-elevated px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-accent-cyan">
@@ -53,7 +53,7 @@ export function About() {
               <span className="text-gradient font-semibold">Systaldyn Consultancy</span>,
               where I architect and ship enterprise-grade platforms from the ground up. My
               work spans real-time monitoring pipelines, AI-powered analytics dashboards,
-              and blockchain-backed asset systems running on AWS.
+              and high-performance backend systems deployed on AWS.
             </p>
             <p className="text-base leading-relaxed text-text-muted sm:text-lg">
               I care about systems that survive production load, codebases that remain
